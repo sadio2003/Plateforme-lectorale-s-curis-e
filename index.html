@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Application de gestion d'élections en ligne">
+  <title> Plateforme électorale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="100" height="67">
+          <rect width="100" height="200" fill="#00A651"/>
+          <rect x="100" y="0" width="100" height="200" fill="#FCD116"/>
+          <rect x="200" y="0" width="100" height="200" fill="#CE1126"/>
+          <g transform="translate(150, 100)">
+            <polygon points="0,-20 5.88,-6.18 20,-6.18 10,3.82 15.88,18.82 0,8.82 -15.88,18.82 -10,3.82 -20,-6.18 -5.88,-6.18" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h1>Votez maintenant</h1>
+        <p class="subtitle">Plateforme électorale sécurisée</p>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <button id="btn-home" class="nav-btn active">Accueil</button>
+      <button id="btn-vote" class="nav-btn">Vote</button>
+      <button id="btn-results" class="nav-btn">Résultats</button>
+      <button id="btn-admin" class="nav-btn">Administration</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section Accueil -->
+    <section id="home-section" class="section-container">
+      <h2>Accueil</h2>
+      <p class="intro-text">Consultez la liste des candidats et participez au processus de vote.</p>
+
+      <div class="candidates-section">
+        <h3>Candidats</h3>
+        <ul id="candidate-list" class="candidate-list"></ul>
+      </div>
+    </section>
+
+    <!-- Section Vote -->
+    <section id="vote-section" class="section-container hidden">
+      <h2>Processus de vote</h2>
+      <form id="vote-form" class="vote-form">
+        <div class="form-group">
+          <label for="voter-id">Identifiant du votant :</label>
+          <input type="text" id="voter-id" placeholder="Ex: 12345 ou Nom Prénom" required>
+        </div>
+
+        <fieldset class="candidates-fieldset">
+          <legend>Sélectionnez un candidat :</legend>
+          <div id="vote-candidates" class="candidates-options"></div>
+        </fieldset>
+
+        <button type="submit" class="btn-submit">Valider le vote</button>
+      </form>
+      <p id="vote-message" class="message" aria-live="polite"></p>
+    </section>
+
+    <!-- Section Résultats -->
+    <section id="results-section" class="section-container hidden">
+      <h2>Résultats du vote</h2>
+      <div class="results-wrapper">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Candidat</th>
+              <th>Votes</th>
+              <th>Répartition</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <div id="winner" class="winner-box"></div>
+    </section>
+
+    <!-- Section Administration -->
+    <section id="admin-section" class="section-container hidden">
+      <h2>Gestion des candidats</h2>
+      <form id="candidate-form" class="admin-form">
+        <div class="form-group">
+          <label for="candidate-name">Nom complet :</label>
+          <input type="text" id="candidate-name" placeholder="Nom du candidat" required>
+        </div>
+
+        <div class="form-group">
+          <label for="candidate-slogan">Plateforme électorale :</label>
+          <input type="text" id="candidate-slogan" placeholder="Plateforme ou promesse" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Ajouter le candidat</button>
+      </form>
+
+      <div class="admin-list-section">
+        <h3>Liste actuelle</h3>
+        <ul id="admin-candidate-list" class="admin-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Votez maintenant. Tous droits réservés.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

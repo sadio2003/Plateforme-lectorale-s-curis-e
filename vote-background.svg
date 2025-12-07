@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="voting_pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse" opacity="0.08">
+      <rect width="100" height="100" fill="#000"/>
+      <circle cx="50" cy="50" r="15" fill="none" stroke="#000" stroke-width="2"/>
+      <path d="M50 35 L50 65 M35 50 L65 50" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+      <path d="M50 50 L65 35 M50 50 L65 65" stroke="#000" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  
+  <!-- Fond blanc -->
+  <rect width="1200" height="800" fill="#FFFFFF"/>
+  
+  <!-- Pattern de vote -->
+  <rect width="1200" height="800" fill="url(#voting_pattern)"/>
+  
+  <!-- Éléments décoratifs -->
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#000" stroke-width="1" opacity="0.1"/>
+  <circle cx="1100" cy="700" r="80" fill="none" stroke="#000" stroke-width="1" opacity="0.1"/>
+  <rect x="50" y="700" width="40" height="50" fill="none" stroke="#000" stroke-width="1" opacity="0.1"/>
+</svg>
